@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/Style.css">
+</head>
+
+<body>
+
+    <div class="container main-container">
+        <h1>Min-MaX Finder</h1>
+        
+        <div id="box-area"></div>
+        
+        <div class="btn-group-custom">
+                <button class="cmd-btn" id="b_rand">Random</button>
+                <button class="cmd-btn" id="b_max">Max</button>
+                <button class="cmd-btn" id="b_min">Min</button>
+                <button class="cmd-btn" id="b_search">Search</button>
+                <button class="cmd-btn" id="b_sum">Sum</button>
+                <button class="cmd-btn" id="b_prime">Prime</button>
+                <button class="cmd-btn" id="b_odd">Odd</button>
+                <button class="cmd-btn" id="b_even">Even</button>
+                <button class="cmd-btn" id="b_avg">Average</button>
+                <button class="cmd-btn btn-red" id="b_clear">Clear</button>
+        </div>
+
+        <div class="d-flex justify-content-center w-100 mt-4">
+             <button class="cmd-btn btn-red" id="b_refresh">Restart</button>
+        </div>
+
+        <div>
+            <h2 id="result-text"></h2>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $(document).ready(function(){
+            
+            let number = 0;
+            // Pointing to new HTML IDs
+            let box = document.getElementById("box-area");
+            let ans = document.getElementById("result-text");
+
+            // --- INITIAL SETUP WITH SWEET ALERT ---
+            // Replaces: let number = parseInt(prompt("Enter How Many Boxes"))
+            Swal.fire({
+                title: 'Welcome!',
+                text: 'Enter How Many Boxes you want:',
+                input: 'number',
+                inputValue: 10,
+                confirmButtonText: 'Generate'
+            }).then((result) => {
+                if(result.isConfirmed){
+                    number = parseInt(result.value);
+                    
+                    if(isNaN(number) || number <= 0){
+                        Swal.fire("Invalid Input", "Creating Default 10 boxes", "warning");
+                        number = 10;
+                    }
+
+                    // Loop logic kept exactly same
+                    for(let i = 1; i <= number; i++){
+                        box.innerHTML += `<input type="number" id="num${i}" class="val-box">`
+                    }
+                }
+            });
+
+            // RANDOM
+            $("#b_rand").on("click", function(){
+                ans.innerHTML = "";
+                $(".val-box").removeClass("found-it");
+                
+                for(let i = 1; i <= number; i++){
+                    // Math logic kept same
+                    document.getElementById(`num${i}`).value = parseInt(Math.random() * 99) + 2;
+                }
+                // Visual update
+                $(".cmd-btn").removeClass("active-mode");
+                $("#b_rand").addClass("active-mode");
+            });
+
+            // MAX
+            $("#b_max").on("click", function(){
+                 $(".val-box").removeClass("found-it");
+                 $(".cmd-btn").removeClass("active-mode");
+                 ans.innerHTML = "";
+                
+                let max = -Infinity;
+                let maxid = null;
+                
+                for(let i = 1; i <= number; i++){
+                    let val = parseInt(document.getElementById(`num${i}`).value);
+                    if(val > max){
+                        max = val;
+                        maxid = `#num${i}`;
+                    }
+                }
+
+                if(max === -Infinity || isNaN(max)){
+                        ans.innerHTML = "Please Enter Valid Input";
+                        return;
+                }
+                
+                $(maxid).addClass("found-it");
+                $("#b_max").addClass("active-mode");
+                ans.innerHTML = `Maximum Number is ${max}`;
+            });
+
+            // MIN
+            $("#b_min").on("click", function(){
+                $(".cmd-btn").removeClass("active-mode");
+                $(".val-box").removeClass("found-it");
+                ans.innerHTML = "";
+                
+                let minid = null;
+                let min = Infinity;
+                
+                for(let i = 1; i <= number; i++){
+                    let val = parseInt(document.getElementById(`num${i}`).value);
+                    if(val < min){
+                        min = val;
+                        minid = `#num${i}`;
+                    }
+                }
+
+                if(min === Infinity || isNaN(min)){
+                        ans.innerHTML = "Please Enter Valid Input";
+                        return;
+                }
+                $(minid).addClass("found-it");
+                $("#b_min").addClass("active-mode");
+                ans.innerHTML = `Minimum Number is ${min}`;
+            });
+
+            // SEARCH (Requires SweetAlert .then logic)
+            $("#b_search").on("click", function(){
+                 ans.innerHTML = "";
+                 $(".cmd-btn").removeClass("active-mode");
+                 
+                 for(let i = 1; i <= number; i++){
+                    if(document.getElementById(`num${i}`).value === ""){
+                        ans.innerHTML = "Please Enter All inputs";
+                        return;
+                    }
+                 }
+                 $(".val-box").removeClass("found-it");
+
+                 // Replaces: let val = parseInt(prompt(...))
+                 Swal.fire({
+                    title: 'Search',
+                    text: 'Enter Value you want to search:',
+                    input: 'number',
+                    confirmButtonText: 'Find'
+                 }).then((res) => {
+                    if(res.isConfirmed){
+                        let val = parseInt(res.value);
+                        let flag = 1;
+                        let searchid = null;
+
+                        // Loop logic kept same
+                        for(let i = 1; i <= number; i++){
+                            let ip = parseInt(document.getElementById(`num${i}`).value);
+                            if(ip === val){
+                                flag = 0;
+                                ans.innerHTML = "The number is in The list";
+                                searchid = `#num${i}`;
+                                break;
+                            }
+                        }
+
+                        if(flag === 1){
+                             ans.innerHTML = "The number is not in the list";
+                             Swal.fire("Oops", "Number not found", "error");
+                        } else {
+                            $(searchid).addClass("found-it");
+                            Swal.fire("Found!", "Number exists in the list", "success");
+                        }
+                        $("#b_search").addClass("active-mode");
+                    }
+                 });
+            });
+
+            // SUM
+            $("#b_sum").on("click", function(){
+                 ans.innerHTML = "";
+                 $(".cmd-btn").removeClass("active-mode");
+                 let sum = 0;
+                 
+                 for(let i = 1; i <= number; i++){
+                    if(document.getElementById(`num${i}`).value === ""){
+                        ans.innerHTML = "Please Enter All inputs";
+                        return;
+                    }
+                 }
+
+                 $(".val-box").removeClass("found-it");
+                for(let i = 1; i <= number; i++){
+                    sum = sum + parseInt(document.getElementById(`num${i}`).value);
+                }
+                $("#b_sum").addClass("active-mode");
+                ans.innerHTML = `The sum of All number: ${sum}`;
+            });
+
+            // CLEAR
+            $("#b_clear").on("click", function(){
+                 ans.innerHTML = "";
+                 $(".cmd-btn").removeClass("active-mode");
+                 $(".val-box").removeClass("found-it");
+                for(let i = 1; i <= number; i++){
+                    document.getElementById(`num${i}`).value = "";
+                }
+                 $("#b_clear").addClass("active-mode");
+            });
+
+            // PRIME
+            $("#b_prime").on("click", function(){
+                ans.innerHTML = "";
+                 $(".cmd-btn").removeClass("active-mode");
+                 
+                 for(let i = 1; i <= number; i++){
+                    if(document.getElementById(`num${i}`).value === ""){
+                        ans.innerHTML = "Please Enter All inputs";
+                        return;
+                    }
+                 }
+
+                 $(".val-box").removeClass("found-it");
+                 
+                 // Nested Loop Logic kept same
+                 for(let i = 1; i <= number; i++){
+                    let prime2 = parseInt(document.getElementById(`num${i}`).value);
+                    let flag = 1;
+                    
+                    if(prime2 <= 1) flag = 0; // slight fix for student logic
+
+                    for(let j = 2; j < prime2; j++){
+                        if(prime2 % j === 0){
+                            flag = 0;
+                            break;
+                        }
+                    }
+                    
+                    let primeid;
+                    if(flag === 1){
+                         primeid = `#num${i}`;
+                         $(primeid).addClass("found-it");
+                    }
+                 }
+                 // $("#b_prime").addClass("active-mode") // kept commented as per your code
+            });
+
+            // ODD
+            $("#b_odd").on("click", function(){
+                ans.innerHTML = "";
+                 $(".cmd-btn").removeClass("active-mode");
+                 for(let i = 1; i <= number; i++){
+                    if(document.getElementById(`num${i}`).value === ""){
+                        ans.innerHTML = "Please Enter All inputs";
+                        return;
+                    }
+                 }
+                $(".val-box").removeClass("found-it");
+                
+                for(let i = 1; i <= number; i++){
+                    let odd = parseInt(document.getElementById(`num${i}`).value);
+                    if(odd % 2 != 0){
+                        let oddid = `#num${i}`;
+                        $(oddid).addClass("found-it");
+                    }
+                }
+                 $("#b_odd").addClass("active-mode");
+            });
+
+            // EVEN
+            $("#b_even").on("click", function(){
+                ans.innerHTML = "";
+                 $(".cmd-btn").removeClass("active-mode");
+                 for(let i = 1; i <= number; i++){
+                    if(document.getElementById(`num${i}`).value === ""){
+                        ans.innerHTML = "Please Enter All inputs";
+                        return;
+                    }
+                 }
+                $(".val-box").removeClass("found-it");
+                
+                for(let i = 1; i <= number; i++){
+                    let even = parseInt(document.getElementById(`num${i}`).value);
+                    if(even % 2 === 0){
+                        let evenid = `#num${i}`;
+                        $(evenid).addClass("found-it");
+                    }
+                }
+                 $("#b_even").addClass("active-mode");
+            });
+
+            // AVERAGE (Median button renamed to Avg in logic, logic kept same)
+            $("#b_avg").on("click", function(){
+                ans.innerHTML = "";
+                 $(".cmd-btn").removeClass("active-mode");
+                 for(let i = 1; i <= number; i++){
+                    if(document.getElementById(`num${i}`).value === ""){
+                        ans.innerHTML = "Please Enter All inputs";
+                        return;
+                    }
+                 }
+                let sum = 0;
+                 $(".val-box").removeClass("found-it");
+                 for(let i = 1; i <= number; i++){
+                    sum = sum + parseInt(document.getElementById(`num${i}`).value);
+                }
+                 let median = sum / number;
+                 ans.innerHTML = `Average of All number is ${median}`;
+                 $("#b_avg").addClass("active-mode");
+            });
+
+            // REFRESH
+            $("#b_refresh").on("click", function(){
+                 $(".val-box").removeClass("found-it");
+                 
+                 // Replaces: let newnumber = prompt(...)
+                 Swal.fire({
+                    title: 'Restart',
+                    text: 'Enter Number of Boxes You want:',
+                    input: 'number',
+                    confirmButtonText: 'Go'
+                 }).then((res) => {
+                    if(res.isConfirmed){
+                        let newnumber = parseInt(res.value);
+
+                        if(isNaN(newnumber) || newnumber <= 0){
+                            Swal.fire("Invalid", "Defaulting to 10 boxes", "info");
+                            newnumber = 10;
+                        }
+
+                        number = newnumber;
+                        $("#box-area").html(""); // cleared old box
+                        
+                        // Rebuild loop kept same
+                        for(let i = 1; i <= number; i++){
+                            box.innerHTML += `<input type="number" id="num${i}" class="val-box">`;
+                        }
+                        ans.innerHTML = "";
+                    }
+                 });
+            });
+        });
+    </script>
+</body>
+</html>

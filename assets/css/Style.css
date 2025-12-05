@@ -1,0 +1,118 @@
+/* Student Project: Array Operations */
+
+body {
+    background-color: #f3f4f6; /* Soft grey */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.main-container {
+    background-color: white;
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e5e7eb;
+}
+
+h1 {
+    text-align: center;
+    color: #1f2937;
+    font-weight: 800;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+}
+
+#box-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f9fafb;
+    border-radius: 10px;
+    border: 2px dashed #d1d5db;
+    min-height: 80px;
+}
+
+/* Renamed 'input-box' to 'val-box' */
+.val-box {
+    width: 60px;
+    height: 50px;
+    text-align: center;
+    font-weight: bold;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 18px;
+    color: #374151;
+    transition: all 0.2s;
+}
+
+.val-box:focus {
+    border-color: #3b82f6; /* Blue highlight */
+    outline: none;
+    background-color: white;
+}
+
+.btn-group-custom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Renamed 'btn' to 'cmd-btn' */
+.cmd-btn {
+    padding: 10px 18px;
+    border: none;
+    background-color: #3b82f6; /* Blue */
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: transform 0.1s;
+}
+
+.cmd-btn:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.btn-red {
+    background-color: #ef4444; /* Red */
+}
+
+.btn-red:hover {
+    background-color: #dc2626;
+}
+
+/* The Active State (renamed from highlight-box) */
+.active-mode {
+    background-color: #1e40af; /* Dark Blue */
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* The Result Highlight (renamed from highlight) */
+.found-it {
+    background-color: #fef08a; /* Yellow */
+    border-color: #eab308 !important;
+    color: black;
+    transform: scale(1.1);
+}
+
+#result-text {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #111827;
+    min-height: 30px;
+    padding: 10px;
+    background-color: #f3f4f6;
+    border-radius: 8px;
+}
